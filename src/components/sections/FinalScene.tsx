@@ -52,7 +52,7 @@ export function FinalScene() {
   }
 
   return (
-    <footer className="surface-morning relative -mt-px overflow-hidden pb-24 sm:pb-16">
+    <footer className="surface-morning relative -mt-px overflow-hidden pb-16">
       <div
         data-sense="Hosted on Cloudflare Workers, with a content security policy on the pages."
         className="relative h-[430px] sm:h-[470px]"
@@ -148,7 +148,7 @@ export function FinalScene() {
 
       {/* the small print */}
       <div className="border-t-2 border-dawn-ink px-6 pt-5 sm:px-12">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:pl-24">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <button
             type="button"
             onClick={handleMarkClick}
