@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { ChapterMark } from "@/components/ui/ChapterMark";
-import { Mark } from "@/components/ui/Mark";
 import { ForgetTiles } from "@/components/sections/ForgetTiles";
-import PixelTransition from "@/components/ui/PixelTransition";
+import { LiquidReveal } from "@/components/sections/LiquidReveal";
 import { profile } from "@/data/resume";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -30,6 +29,7 @@ export function Identity() {
   const [lead, ...rest] = profile.identity;
   const [forgotten, setForgotten] = useState(false);
   const [shook, setShook] = useState(false);
+  const [masked, setMasked] = useState(false);
   const taps = useRef<string[]>([]);
 
   // nothing stays forgotten: it all comes back on its own
@@ -83,42 +83,24 @@ export function Identity() {
             className="relative z-10 max-w-sm sm:max-w-md lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:max-w-none lg:self-start"
           >
             <div
-              data-sense="The pixel mask is a React Bits component, adapted for this page. It adds no packages."
-              className="relative aspect-[4/5] overflow-hidden border-2 border-paper bg-black shadow-[12px_12px_0_0_var(--color-signal-red)]">
-              <PixelTransition
-                className="!absolute inset-0 h-full"
-                aspectRatio="4 / 5"
-                label="Portrait. Hover, focus or tap to look at the mask."
-                gridSize={18}
-                pattern="ripple"
-                pixelAnimation="grow"
-                pixelColor="var(--color-signal-red)"
-                mosaic={0.35}
-                animationStepDuration={0.35}
-                firstContent={
-                  <>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/images/meet-jadhav.jpg"
-                      alt={`Portrait of ${profile.name}`}
-                      width={600}
-                      height={692}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-top [filter:contrast(1.04)_saturate(1.06)]"
-                    />
-                    <div
-                      className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent via-45% to-transparent"
-                      aria-hidden
-                    />
-                  </>
-                }
-                secondContent={
-                  <div aria-hidden className="suit-weave flex h-full w-full items-center justify-center">
-                    <Mark className="h-2/5 w-2/5 text-paper" />
-                  </div>
-                }
+              data-sense="The window onto the mask is an SVG mask with a liquid filter, drawn for this page. No libraries."
+              className="relative aspect-[4/5] touch-pan-y overflow-hidden border-2 border-paper bg-black shadow-[12px_12px_0_0_var(--color-signal-red)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/meet-jadhav.jpg"
+                alt={`Portrait of ${profile.name}`}
+                width={600}
+                height={692}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                className="absolute inset-0 h-full w-full object-cover object-top [filter:contrast(1.04)_saturate(1.06)]"
               />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent via-45% to-transparent"
+                aria-hidden
+              />
+              <LiquidReveal full={masked} />
               <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] p-5">
                 <span className="font-display text-3xl tracking-wide text-paper">
                   <span className="sr-only">{profile.name}</span>
@@ -158,16 +140,30 @@ export function Identity() {
               aria-label="Strip of tape, right corner"
               className="absolute -top-3 -right-5 z-[5] h-6 w-20 rotate-[24deg] bg-gold/85 transition-[filter] hover:brightness-110"
             />
+            <div className="mt-7 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                setForgotten(false);
+                setMasked((v) => !v);
+              }}
+              aria-pressed={masked}
+              className="border border-paper/50 px-4 py-2.5 text-sm text-paper transition-colors hover:border-signal-red-bright hover:text-signal-red-bright"
+            >
+              {masked ? "Show my face" : "Show the mask"}
+            </button>
             <button
               type="button"
               onClick={() => {
                 setShook(false);
+                setMasked(false);
                 setForgotten((v) => !v);
               }}
-              className="mt-7 border border-paper/50 px-4 py-2.5 text-sm text-paper transition-colors hover:border-signal-red-bright hover:text-signal-red-bright"
+              className="border border-paper/50 px-4 py-2.5 text-sm text-paper transition-colors hover:border-signal-red-bright hover:text-signal-red-bright"
             >
               {forgotten ? "Remind them" : "What if everyone forgot?"}
             </button>
+            </div>
             <p role="status" className="sr-only">
               {shook ? "You remembered the handshake." : forgotten ? "Nobody here remembers that name." : ""}
             </p>
