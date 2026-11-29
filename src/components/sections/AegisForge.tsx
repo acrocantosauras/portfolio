@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { EchoHeading } from "@/components/ui/EchoHeading";
 import { Chip } from "@/components/ui/Chip";
 import { WebCorner } from "@/components/ui/WebCorner";
 import { AegisSimulator } from "./AegisSimulator";
@@ -52,7 +52,7 @@ export function AegisForge() {
       <div className="relative mx-auto max-w-7xl px-8 sm:px-12">
         <div className="grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHeading title="AEGISFORGE" />
+            <EchoHeading title="AEGISFORGE" />
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
